@@ -1,6 +1,17 @@
 from library.library import Library
 
 
+def read_number(prompt):
+    while True:
+        try:
+            value = int(input(prompt))
+            if value > 0:
+                return value
+        except ValueError:
+            pass
+        print("Please enter a positive whole number.")
+
+
 def main():
     library = Library("City Library")
 
@@ -18,10 +29,10 @@ def main():
         choice = input("Enter choice: ").strip()
 
         if choice == "1":
-            book_id = int(input("Book ID: "))
+            book_id = read_number("Book ID: ")
             title = input("Title: ")
             author = input("Author: ")
-            qty = int(input("Quantity: "))
+            qty = read_number("Quantity: ")
             library.add_book(book_id, title, author, qty)
             print("Book added successfully")
 
@@ -36,7 +47,7 @@ def main():
                 print(book)
 
         elif choice == "4":
-            member_id = int(input("Member ID: "))
+            member_id = read_number("Member ID: ")
             name = input("Name: ")
             library.add_member(member_id, name)
             print("Member added successfully")
@@ -46,16 +57,16 @@ def main():
                 print(member)
 
         elif choice == "6":
-            member_id = int(input("Member ID: "))
-            book_id = int(input("Book ID: "))
+            member_id = read_number("Member ID: ")
+            book_id = read_number("Book ID: ")
             if library.borrow_book(member_id, book_id):
                 print("Borrowed successfully")
             else:
                 print("Borrow failed")
 
         elif choice == "7":
-            member_id = int(input("Member ID: "))
-            book_id = int(input("Book ID: "))
+            member_id = read_number("Member ID: ")
+            book_id = read_number("Book ID: ")
             if library.return_book(member_id, book_id):
                 print("Returned successfully")
             else:

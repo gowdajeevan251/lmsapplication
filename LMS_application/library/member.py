@@ -10,6 +10,8 @@ class Member:
         return f"Member[{self.member_id}] {self.name}"
     
     def borrow_book(self, book, days=14):
+        if book.book_id in self.borrowed_books or days <= 0:
+            return False
         if not book.is_available():
             return False
         
@@ -29,4 +31,4 @@ class Member:
         return True
     
     def list_borrowed_books(self):
-        return self.borrowed_books
+        return self.borrowed_books.copy()
